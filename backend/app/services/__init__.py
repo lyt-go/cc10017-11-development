@@ -20,6 +20,7 @@ from app.services.survey_report import SurveyReportService
 from app.services.quality_check import QualityCheckService
 from app.services.equipment_calib import EquipmentCalibService
 from app.services.data_archive import DataArchiveService
+from app.services.retest_sample_order import RetestSampleOrderService
 
 SERVICES: dict[str, BaseModuleService] = {
     "project_register": ProjectRegisterService(),
@@ -40,6 +41,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "quality_check": QualityCheckService(),
     "equipment_calib": EquipmentCalibService(),
     "data_archive": DataArchiveService(),
+    # 复验取样单是流程单据，挂在同一套资源路由下，但不计入 18 个基础模块。
+    "retest_sample_order": RetestSampleOrderService(),
 }
 
 
